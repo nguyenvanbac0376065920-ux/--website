@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>比價通｜智慧比價與優惠推薦</title>
+<meta name="claude:search" content="比價通：電商比價與優惠推薦網站。搜尋商品、比較蝦皮、PChome、momo 的實際入手價（含運費與優惠券），查看歷史價格與購買建議，並用購物車最佳化找出最省的跨店組合。附技術展示區（雜湊、索引、Benchmark、軟體代理、相關商品推薦、AI 購物助理）。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="top"><a class="logo" href="#">比價<b>通</b></a>
+<nav><a href="#deals">今日優惠</a><a href="#all">全部商品</a><a href="#coupons">優惠券</a><a href="#tech">技術展示</a></nav>
+<button class="cartbtn" onclick="openCart()">🛒 購物車 <span id="cn">0</span></button></div>
+
+<div class="hero"><h1>買之前，先比一下</h1><p>跨平台比較標價、運費與優惠券，算出真正的「實際入手價」</p>
+<div class="sb"><input id="q" placeholder="搜尋商品，例如 logitech、keychron、sony" onkeydown="if(event.key=='Enter')search()"><button onclick="search()">搜尋</button></div>
+<div class="chips"><span onclick="qs('logitech')">logitech</span><span onclick="qs('keyboard')">keyboard</span><span onclick="qs('ssd')">ssd</span><span onclick="qs('sony')">sony</span><span onclick="qs('手機')">手機</span><span onclick="qs('咖啡')">咖啡</span><span onclick="qs('運動')">運動</span><span onclick="qs('保養')">保養</span></div>
+<div class="stats"><div><b>3</b>比較通路</div><div><b>20</b>追蹤商品</div><div><b>90 天</b>價格走勢</div></div></div>
+
+<main>
+<h2 id="deals">🔥 今日優惠 <small>目前價格相對近 90 天均價</small></h2><div class="grid" id="gd"></div>
+<h2 id="all">全部商品 <small id="rs"></small></h2><div class="cats" id="cats"></div><div class="grid" id="ga"></div>
+<h2 id="coupons">🎟️ 各通路優惠券</h2><div class="cps" id="cps"></div>
+<h2 id="tech">🧪 技術展示 <small>供課程評審檢視</small></h2>
+<div class="box"><p class="mu" style="margin-top:0">將課堂理論對應到實際功能：Hash Table＋Chaining、反轉索引、Binary Search、Merge Sort、Branch and Bound、規則式代理、相關商品推薦、商品相似度、AI 購物助理。</p>
+<div class="row"><button class="btn" onclick="runClean()">① 資料清洗與雜湊／索引</button><button class="btn" id="bb" onclick="runBench()">② Benchmark</button><button class="btn" onclick="runAgent()">③ 軟體代理</button><button class="btn g" onclick="runRel()">④ 相關商品推薦</button><button class="btn g" onclick="runAI()">⑤ AI 購物助理</button><button class="btn g" onclick="runSim()">⑥ 商品相似度</button><button class="btn g" onclick="runRule()">⑦ 規則式推薦</button></div><div id="to" style="margin-top:12px"></div></div>
+</main>
+<footer>專題作者：阮文北 ｜ 資料為模擬資料集，非真實平台價格 ｜ 幣別 TWD</footer>
+
+<div class="ov" id="ov" onclick="if(event.target==this)cl()"><div class="md"><button class="x" onclick="cl()">×</button><div id="mb"></div></div></div>
+
+<button class="fab" id="fab" onclick="toggleChat(true)" aria-label="開啟 AI 購物助理">🤖 <span>AI 助理</span></button>
+<div class="cw" id="cw" role="dialog" aria-label="AI 智慧購物助理"><div class="ch"><b>🤖 AI 智慧購物助理</b><button onclick="toggleChat(false)" aria-label="關閉">×</button></div><div class="cx" id="cx"></div><div class="cm" id="cm" aria-live="polite"></div><div class="qk" id="qk"></div><form class="cf" onsubmit="return send()"><input id="ci" placeholder="輸入問題，例如：這款值得買嗎？" autocomplete="off" aria-label="輸入問題"><button class="btn">送出</button></form></div>
+<script src="js/app.js"></script>
+</body>
+</html>
